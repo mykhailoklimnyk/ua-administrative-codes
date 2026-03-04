@@ -1,0 +1,87 @@
+# Data files (distributed via GitHub Releases, not stored in Git)
+*.parquet
+*.csv
+*.zip
+
+# Environment and secrets
+.env
+.env.*
+
+# Ai instructions and notes
+CLAUDE.md
+copilot-instructions.md
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# Claude Code
+.claude/
+
+# Internal planning docs
+docs/PUBLISHING.md
+docs/plan.md
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+*.whl
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Intermediate geocoding artifacts
+geocode_progress.json
+geocode_forward_results.csv
+geocode_reverse_results.csv
+*_batches/
+google_batches/
+katottg_google_batches/
+
+# Intermediate data files
+*_matched.csv
+*_coords.csv
+
+# Scripts (adhoc processing, not part of released dataset)
+fetch_*.py
+geocode_*.py
+merge_*.py
+test_*.py
+check_*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp
+*.log
+*.tmp
+*.bak
+*.orig
+
+# Node (if any tooling is added)
+node_modules/
+package-lock.json
+
+# R
+.Rhistory
+.RData
+.Rproj.user/

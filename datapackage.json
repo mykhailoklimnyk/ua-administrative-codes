@@ -1,0 +1,231 @@
+{
+  "name": "ua-administrative-codes",
+  "title": "UA Administrative Codes — Ukrainian Administrative-Territorial Classification Codes (KOATUU & KATOTTG)",
+  "description": "A public reference dataset of Ukrainian administrative-territorial classification codes. Contains both active and inactive codes with hierarchical structure and settlement categories. Compiled from public sources and manually enriched. Not an official government registry.",
+  "version": "0.1.0",
+  "id": "https://doi.org/10.5281/zenodo.XXXXXXX",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Mykhailo Klimnyk",
+      "email": "mykhailo.klimnyk@gmail.com",
+      "path": "https://github.com/mykhailoklimnyk",
+      "role": "author"
+    }
+  ],
+  "sources": [
+    {
+      "title": "KOATUU — Classifier of Objects of Administrative-Territorial Structure of Ukraine (ДК 014-97)",
+      "path": "https://data.gov.ua"
+    },
+    {
+      "title": "KATOTTG — Codifier of Administrative-Territorial Units and Territories of Territorial Communities",
+      "path": "https://data.gov.ua"
+    }
+  ],
+  "keywords": [
+    "ukraine",
+    "administrative divisions",
+    "KOATUU",
+    "KATOTTG",
+    "open data",
+    "historical codes"
+  ],
+  "resources": [
+    {
+      "name": "koatuu",
+      "title": "KOATUU — Ukrainian Administrative-Territorial Units (Legacy)",
+      "description": "Historical administrative-territorial units of Ukraine with hierarchy metadata and settlement categories. 10-digit numeric codes (ДК 014-97).",
+      "path": "koatuu.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "10-digit KOATUU code, zero-padded",
+            "constraints": {
+              "required": true,
+              "pattern": "^[0-9]{10}$"
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the administrative unit in Ukrainian",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "level",
+            "type": "integer",
+            "description": "Hierarchy level: 1=oblast/republic, 2=raion/city, 3=council/group, 4=settlement",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Name of the oblast or autonomous republic"
+          },
+          {
+            "name": "full_address",
+            "type": "string",
+            "description": "Full hierarchical path: space-separated names from oblast to this unit"
+          },
+          {
+            "name": "parent_code",
+            "type": "string",
+            "description": "KOATUU code of the parent unit; empty for level-1 units",
+            "constraints": {
+              "pattern": "^([0-9]{10})?$"
+            }
+          },
+          {
+            "name": "district",
+            "type": "string",
+            "description": "Name of the raion (district)"
+          },
+          {
+            "name": "council",
+            "type": "string",
+            "description": "Name of the council/rada"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Settlement category code: С=село, Щ=селище, Т=смт, М=місто, Р=район у місті",
+            "constraints": {
+              "enum": ["С", "Щ", "Т", "М", "Р", ""]
+            }
+          },
+          {
+            "name": "category_name",
+            "type": "string",
+            "description": "Full Ukrainian name of the settlement category"
+          },
+          {
+            "name": "settlement",
+            "type": "string",
+            "description": "Settlement name (supplementary; use name field as primary)"
+          }
+        ],
+        "primaryKey": ["code"],
+        "foreignKeys": [
+          {
+            "fields": ["parent_code"],
+            "reference": {
+              "resource": "koatuu",
+              "fields": ["code"]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "katottg",
+      "title": "KATOTTG — Ukrainian Administrative-Territorial Units (Current)",
+      "description": "Current administrative-territorial units of Ukraine with hierarchy metadata and settlement categories. UA-prefixed alphanumeric codes, effective since 2020.",
+      "path": "katottg.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "code",
+            "type": "string",
+            "description": "KATOTTG code with UA prefix (e.g. UA01020010010075540)",
+            "constraints": {
+              "required": true,
+              "pattern": "^UA[0-9]{17}$"
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Name of the administrative unit in Ukrainian",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "level",
+            "type": "integer",
+            "description": "Hierarchy level: 1=oblast/republic, 2=raion/city, 3=council/group, 4=settlement",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Name of the oblast or autonomous republic"
+          },
+          {
+            "name": "full_address",
+            "type": "string",
+            "description": "Full hierarchical path: space-separated names from oblast to this unit"
+          },
+          {
+            "name": "parent_code",
+            "type": "string",
+            "description": "KATOTTG code of the parent unit; empty for level-1 units"
+          },
+          {
+            "name": "district",
+            "type": "string",
+            "description": "Name of the raion (district)"
+          },
+          {
+            "name": "council",
+            "type": "string",
+            "description": "Name of the council/rada"
+          },
+          {
+            "name": "category",
+            "type": "string",
+            "description": "Settlement category code: С=село, Щ=селище, Т=смт, М=місто, Р=район у місті",
+            "constraints": {
+              "enum": ["С", "Щ", "Т", "М", "Р", ""]
+            }
+          },
+          {
+            "name": "category_name",
+            "type": "string",
+            "description": "Full Ukrainian name of the settlement category"
+          },
+          {
+            "name": "settlement",
+            "type": "string",
+            "description": "Settlement name (supplementary; use name field as primary)"
+          }
+        ],
+        "primaryKey": ["code"],
+        "foreignKeys": [
+          {
+            "fields": ["parent_code"],
+            "reference": {
+              "resource": "katottg",
+              "fields": ["code"]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

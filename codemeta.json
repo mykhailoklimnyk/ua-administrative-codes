@@ -1,0 +1,57 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "Dataset",
+  "name": "ua-administrative-codes",
+  "description": "Ukrainian Administrative-Territorial Classification Codes (KOATUU & KATOTTG). A public reference dataset containing both active and inactive codes, hierarchical structure, and settlement categories. Compiled from public sources (data.gov.ua) and manually enriched. Not an official government registry.",
+  "identifier": "https://doi.org/10.5281/zenodo.XXXXXXX",
+  "url": "https://github.com/mykhailoklimnyk/ua-administrative-codes",
+  "codeRepository": "https://github.com/mykhailoklimnyk/ua-administrative-codes",
+  "version": "0.1.0",
+  "dateCreated": "2026-03-04",
+  "datePublished": "2026-03-04",
+  "dateModified": "2026-03-04",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "funder": {
+    "@type": "Organization",
+    "name": "automoto.ai",
+    "url": "https://automoto.ai"
+  },
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Mykhailo",
+      "familyName": "Klimnyk",
+      "email": "mykhailo.klimnyk@gmail.com",
+      "url": "https://klimnyk.dev/en",
+      "@id": "https://orcid.org/0009-0005-5463-6981"
+    }
+  ],
+  "maintainer": [
+    {
+      "@type": "Person",
+      "givenName": "Mykhailo",
+      "familyName": "Klimnyk",
+      "email": "mykhailo.klimnyk@gmail.com",
+      "url": "https://klimnyk.dev/en"
+    }
+  ],
+  "keywords": [
+    "ukraine",
+    "administrative divisions",
+    "KOATUU",
+    "KATOTTG",
+    "КОАТУУ",
+    "КАТОТТГ",
+    "open data",
+    "historical codes",
+    "settlements"
+  ],
+  "programmingLanguage": [],
+  "softwareRequirements": [],
+  "issueTracker": "https://github.com/mykhailoklimnyk/ua-administrative-codes/issues",
+  "readme": "https://github.com/mykhailoklimnyk/ua-administrative-codes/blob/main/README.md",
+  "referencePublication": null,
+  "relatedLink": [
+    "https://data.gov.ua"
+  ]
+}

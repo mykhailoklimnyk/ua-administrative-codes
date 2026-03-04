@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it using the metadata from this file."
+type: dataset
+
+title: "UA Administrative Codes — Ukrainian Administrative-Territorial Classification Codes (KOATUU & KATOTTG)"
+abstract: >
+  A public reference dataset of Ukrainian administrative-territorial classification codes:
+  KOATUU (legacy, essential for historical data) and KATOTTG (current, effective since 2020).
+  Contains both active and inactive (cancelled/renamed) codes — critical for working with
+  historical records. Includes ~48,700 KOATUU records and ~31,993 KATOTTG records with
+  hierarchical structure and settlement categories. Compiled from public sources and
+  manually enriched.
+
+authors:
+  - family-names: Klimnyk
+    given-names: Mykhailo
+    email: mykhailo.klimnyk@gmail.com
+    orcid: "https://orcid.org/0009-0005-5463-6981"
+
+version: "0.1.0"
+date-released: "2026-03-04"
+
+repository-code: "https://github.com/mykhailoklimnyk/ua-administrative-codes"
+url: "https://klimnyk.dev/en"
+doi: "10.5281/zenodo.XXXXXXX"
+
+license: "CC-BY-4.0"
+
+keywords:
+  - ukraine
+  - administrative divisions
+  - KOATUU
+  - KATOTTG
+  - КОАТУУ
+  - КАТОТТГ
+  - administrative-territorial codes
+  - open data
+  - historical codes
+
+references:
+  - type: data
+    title: "KOATUU — Classifier of Objects of Administrative-Territorial Structure of Ukraine (ДК 014-97)"
+    authors:
+      - name: "State Statistics Service of Ukraine"
+    url: "https://data.gov.ua"
+    year: 2024
+    notes: "Official source classifier ДК 014-97, obtained via data.gov.ua and other public sources"
