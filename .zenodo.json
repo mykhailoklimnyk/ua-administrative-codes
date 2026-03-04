@@ -1,0 +1,60 @@
+{
+  "title": "UA Administrative Codes — Ukrainian Administrative-Territorial Classification Codes (KOATUU & KATOTTG)",
+  "description": "<p>A public reference dataset of Ukrainian administrative-territorial classification codes: KOATUU (legacy, essential for historical data) and KATOTTG (current, effective since 2020).</p><p>Contains both active and inactive (cancelled/renamed) codes — critical for working with historical records. Includes ~48,700 KOATUU records and ~31,993 KATOTTG records with hierarchical structure (oblast → raion → hromada → settlement) and settlement categories.</p><p>Compiled from public sources (data.gov.ua and other official publications) and manually enriched. This is NOT an official government registry.</p>",
+  "creators": [
+    {
+      "name": "Klimnyk, Mykhailo",
+      "affiliation": "",
+      "orcid": "0009-0005-5463-6981"
+    }
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "upload_type": "dataset",
+  "publication_date": "2026-03-04",
+  "version": "0.1.0",
+  "language": "ukr",
+  "keywords": [
+    "ukraine",
+    "administrative divisions",
+    "KOATUU",
+    "KATOTTG",
+    "КОАТУУ",
+    "КАТОТТГ",
+    "administrative-territorial codes",
+    "open data",
+    "historical codes",
+    "settlements"
+  ],
+  "subjects": [
+    {
+      "term": "Geography",
+      "identifier": "https://id.loc.gov/authorities/subjects/sh85053986",
+      "scheme": "url"
+    },
+    {
+      "term": "Administrative geography",
+      "identifier": "https://id.loc.gov/authorities/subjects/sh85001053",
+      "scheme": "url"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isDocumentedBy",
+      "identifier": "https://github.com/mykhailoklimnyk/ua-administrative-codes",
+      "resource_type": "software",
+      "scheme": "url"
+    },
+    {
+      "relation": "isSourceOf",
+      "identifier": "https://data.gov.ua",
+      "scheme": "url"
+    }
+  ],
+  "communities": [
+    {
+      "identifier": "open-ukraine"
+    }
+  ],
+  "notes": "Source classifications: KOATUU (ДК 014-97) and KATOTTG. Data compiled from data.gov.ua and other public sources. See docs/METHODOLOGY.md for details. This dataset is NOT an official government registry."
+}

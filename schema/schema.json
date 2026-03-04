@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/mykhailoklimnyk/ua-administrative-codes/blob/main/schema/schema.json",
+  "title": "UA Administrative-Territorial Unit Record",
+  "description": "A single record in the KOATUU or KATOTTG (Ukrainian Administrative-Territorial Classification) dataset. Both datasets share this 11-column schema.",
+  "type": "object",
+  "required": ["code", "name", "level"],
+  "properties": {
+    "code": {
+      "type": "string",
+      "title": "Classification Code",
+      "description": "Administrative-territorial classification code. 10-digit numeric for KOATUU (zero-padded, treat as string). UA-prefixed alphanumeric for KATOTTG.",
+      "pattern": "^(\\d{10}|UA\\d{17})$",
+      "examples": ["0110100000", "8000000000", "UA01020010010075540"]
+    },
+    "name": {
+      "type": "string",
+      "title": "Name",
+      "description": "Name of the administrative unit in Ukrainian (Cyrillic).",
+      "minLength": 1,
+      "examples": ["Сімферополь", "Київ", "Вінницька область"]
+    },
+    "level": {
+      "type": "integer",
+      "title": "Hierarchy Level",
+      "description": "Administrative hierarchy level: 1=oblast/republic/special city, 2=raion/city, 3=council/group, 4=settlement, 5=sub-settlement unit.",
+      "minimum": 1,
+      "maximum": 5,
+      "examples": [1, 2, 3, 4]
+    },
+    "region": {
+      "type": "string",
+      "title": "Region",
+      "description": "Name of the level-1 unit (oblast or autonomous republic) that this administrative unit belongs to.",
+      "examples": ["Вінницька область", "Автономна Республіка Крим м. Сімферополь"]
+    },
+    "full_address": {
+      "type": "string",
+      "title": "Full Address",
+      "description": "Full hierarchical path from the top-level unit to this unit, constructed by concatenating names with a space separator.",
+      "examples": ["Автономна Республіка Крим м. Сімферополь Сімферополь"]
+    },
+    "parent_code": {
+      "type": "string",
+      "title": "Parent Code",
+      "description": "Classification code of the parent administrative unit. Empty for level-1 units.",
+      "examples": ["0100000000", "UA01020010010075540", ""]
+    },
+    "district": {
+      "type": "string",
+      "title": "District",
+      "description": "Name of the raion (district) that this unit belongs to.",
+      "examples": ["Сімферополь", "Вінницький"]
+    },
+    "council": {
+      "type": "string",
+      "title": "Council",
+      "description": "Name of the council/rada (рада) that this unit belongs to or represents.",
+      "examples": ["Залізничний", "Ізобільненська с. Ізобільне"]
+    },
+    "category": {
+      "type": "string",
+      "title": "Category Code",
+      "description": "Single-character settlement category code. С=село (village), Щ=селище (settlement), Т=селище міського типу (urban-type settlement), М=місто (city/town), Р=район у місті (city district). Empty for non-settlement nodes.",
+      "enum": ["С", "Щ", "Т", "М", "Р", ""]
+    },
+    "category_name": {
+      "type": "string",
+      "title": "Category Name",
+      "description": "Full Ukrainian name of the settlement category corresponding to the category code.",
+      "enum": ["село", "селище", "селище міського типу", "місто", "район у місті", ""]
+    },
+    "settlement": {
+      "type": "string",
+      "title": "Settlement",
+      "description": "Settlement name when the record represents a named settlement. Supplementary to the name field.",
+      "examples": ["Ізобільне", "Бітумне"]
+    }
+  },
+  "additionalProperties": false
+}
