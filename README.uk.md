@@ -10,7 +10,6 @@
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightblue.svg)](https://creativecommons.org/licenses/by/4.0/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18863103.svg)](https://doi.org/10.5281/zenodo.18863103)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--5463--6981-green.svg)](https://orcid.org/0009-0005-5463-6981)
-[![Wikidata](https://img.shields.io/badge/Wikidata-Q138567135-006699.svg)](https://www.wikidata.org/wiki/Q138567135)
 
 > **Застереження**: Це НЕ офіційний державний реєстр. Набір даних зібрано з публічних джерел і він не пов'язаний з жодним державним органом України.
 
